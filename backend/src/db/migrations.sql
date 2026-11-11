@@ -298,10 +298,18 @@ VALUES (
     TRUE,
     TRUE,
     'role_superadmin'
+),
+(
+    'usr_delfin_01',
+    'Delfin Daffa',
+    'delfin',
+    'delfin@geotekno.asia',
+    '$2b$10$CG39MR5eb2DNfHhcnp3oGuywIjacTJE9Ho1YKWINyMGMem8kpiFR2',
+    TRUE,
+    TRUE,
+    'role_superadmin'
 )
 ON CONFLICT (id) DO UPDATE SET 
-    username = 'superadmin',
-    email = 'superadmin@geotekno.id',
     password_hash = '$2b$10$CG39MR5eb2DNfHhcnp3oGuywIjacTJE9Ho1YKWINyMGMem8kpiFR2',
     is_superadmin = TRUE,
     is_active = TRUE,
