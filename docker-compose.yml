@@ -63,6 +63,21 @@ services:
     networks:
       - nav-net
 
+  # 4. Nginx Reverse Proxy (Akses langsung port 80: http://localhost)
+  nav-nginx:
+    image: nginx:alpine
+    container_name: nav_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - nav-frontend
+      - nav-backend
+    networks:
+      - nav-net
+
 volumes:
   pgdata:
     driver: local
