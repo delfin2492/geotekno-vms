@@ -1,4 +1,5 @@
 const http = require('http');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -35,14 +36,24 @@ async function main() {
   app.use(cookieParser());
   app.use(express.json());
 
-  // Sajikan frontend web Aqua Map
-  const frontendPath = path.join(__dirname, '../../frontend/public');
+  // Sajikan frontend web (prioritas build React Vite di frontend/dist untuk mode native Mini PC)
+  const frontendDistPath = path.join(__dirname, '../../frontend/dist');
+  const frontendPublicPath = path.join(__dirname, '../../frontend/public');
+  const frontendPath = fs.existsSync(frontendDistPath) ? frontendDistPath : frontendPublicPath;
   app.use(express.static(frontendPath));
 
   // REST API Routes
   app.use('/api/v1/auth', createAuthRouter());
   app.use('/api/auth', createAuthRouter()); // Alias for convenience
   app.use('/api', createApiRouter());
+
+  // SPA fallback untuk React Router saat dijalankan native tanpa Nginx
+  if (fs.existsSync(path.join(frontendDistPath, 'index.html'))) {
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/ws')) return next();
+      return res.sendFile(path.join(frontendDistPath, 'index.html'));
+    });
+  }
 
   const server = http.createServer(app);
 
