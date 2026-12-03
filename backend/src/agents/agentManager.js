@@ -39,6 +39,7 @@ function compileDecoder(codeString) {
       Number,
       Array,
       Object,
+      JSON,
       console: { log: () => {} },
     }, { timeout: 200 });
   } catch (err) {
@@ -306,8 +307,9 @@ class TcpUsrAgentInstance {
               rawBytes: chunk,
             });
             if (customDecoded && typeof customDecoded === 'object') {
-              logBuffer.pushLog({
+              logBuffer.addLog({
                 agent_id: this.id,
+                port: this.port,
                 vessel_id: boundAssetId || 'vessel_c2e2cffb',
                 protocol: 'CUSTOM_DECODER',
                 type: 'CUSTOM_DATA',
@@ -324,8 +326,9 @@ class TcpUsrAgentInstance {
               }
             }
           } catch (e) {
-            logBuffer.pushLog({
+            logBuffer.addLog({
               agent_id: this.id,
+              port: this.port,
               vessel_id: boundAssetId || 'vessel_c2e2cffb',
               protocol: 'CUSTOM_DECODER',
               type: 'ERROR',
