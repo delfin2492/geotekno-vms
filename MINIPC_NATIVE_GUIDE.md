@@ -37,7 +37,8 @@ Skrip ini otomatis:
 3. Menjalankan server VMS di:
    - **Dashboard VMS:** `http://localhost:3000` (atau `http://<IP-MINI-PC>:3000`)
    - **TCP Gateway NMEA 2000 (CAN):** port `20005`
-   - **TCP Gateway NMEA 0183 / Modbus:** port `2006` / `20006`
+   - **TCP Gateway Modbus:** port `20006`
+   - **TCP Gateway NMEA 0183 / Custom Agent:** rentang port `20007–20020` (otomatis listening setelah Agent dibuat di Dashboard)
 
 > Jika ingin mengubah port web (misal ke port `80`), cukup ubah `set HTTP_PORT=3000` di `start-vms-minipc.bat`. Pastikan tidak bentrok dengan port Dashboard SmartBox (misal `5000` atau `8088`).
 
@@ -47,7 +48,7 @@ Skrip ini otomatis:
 Jalankan di **PowerShell (Run as Administrator)**:
 
 ```powershell
-New-NetFirewallRule -DisplayName "GeoTekno VMS Native" -Direction Inbound -LocalPort 3000,2006,20005-20020 -Protocol TCP -Action Allow
+New-NetFirewallRule -DisplayName "GeoTekno VMS Native" -Direction Inbound -LocalPort 3000,20005-20020 -Protocol TCP -Action Allow
 ```
 
 ---

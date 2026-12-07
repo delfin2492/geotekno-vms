@@ -43,8 +43,7 @@ services:
       DB_NAME: navigation_db
       LOG_INTERVAL_SEC: 1.0
     ports:
-      - "20005-20020:20005-20020" # Hybrid TCP Gateway Ports (20005 Default CAN, 20006 Default NMEA, 20007-20020 Dedicated Ports)
-      - "2006:2006"               # Port TCP NMEA 0183 AquaMap RS485
+      - "20005-20020:20005-20020" # Hybrid TCP Gateway Ports (20005 Default CAN, 20006 Default Modbus, 20007-20020 Dedicated Ports)
       - "8080:8080"               # Port HTTP API & WebSocket
     networks:
       - nav-net

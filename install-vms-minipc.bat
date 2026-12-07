@@ -155,10 +155,10 @@ if errorlevel 1 (
 popd
 echo [OK] Frontend berhasil di-build ke frontend\dist.
 
-:: 8. Buka Windows Firewall untuk VMS (Web 3000 & TCP Gateway 2006, 20005-20020)
+:: 8. Buka Windows Firewall untuk VMS (Web 3000 & TCP Gateway 20005-20020)
 echo.
-echo [4/5] Mengatur Windows Firewall untuk port 3000, 2006, 20005-20020...
-powershell -NoProfile -Command "Remove-NetFirewallRule -DisplayName 'GeoTekno VMS Native' -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName 'GeoTekno VMS Native' -Direction Inbound -LocalPort 3000,2006,20005-20020 -Protocol TCP -Action Allow" >nul 2>&1
+echo [4/5] Mengatur Windows Firewall untuk port 3000, 20005-20020...
+powershell -NoProfile -Command "Remove-NetFirewallRule -DisplayName 'GeoTekno VMS Native' -ErrorAction SilentlyContinue; New-NetFirewallRule -DisplayName 'GeoTekno VMS Native' -Direction Inbound -LocalPort 3000,20005-20020 -Protocol TCP -Action Allow" >nul 2>&1
 if errorlevel 1 (
     echo [PERINGATAN] Gagal mengatur Firewall otomatis (jalankan sebagai Administrator jika diperlukan).
 ) else (
@@ -183,7 +183,8 @@ echo ============================================================
 echo  INSTALASI SELESAI!
 echo  Dashboard VMS : http://localhost:3000
 echo  TCP NMEA 2000 : Port 20005
-echo  TCP NMEA 0183 : Port 2006 / 20006
+echo  TCP Modbus    : Port 20006
+echo  TCP NMEA 0183 / Custom : Port 20007-20020
 echo ============================================================
 echo.
 set /p DO_RUN="Jalankan GeoTekno VMS sekarang? (Y/N): "

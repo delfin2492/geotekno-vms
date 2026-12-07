@@ -112,6 +112,19 @@ CREATE TABLE IF NOT EXISTS tbl_telemetry_environment (
 CREATE INDEX IF NOT EXISTS idx_env_time ON tbl_telemetry_environment (timestamp_utc DESC);
 CREATE INDEX IF NOT EXISTS idx_env_asset ON tbl_telemetry_environment (asset_id);
 
+-- 7b. Tabel Telemetri Mesin & Atribut Kustom Dinamis (SmartBox, Coriolis, GPIO, Sensor Baru)
+CREATE TABLE IF NOT EXISTS tbl_telemetry_custom (
+    id BIGSERIAL PRIMARY KEY,
+    asset_id VARCHAR(64) DEFAULT 'vessel_primary',
+    timestamp_utc TIMESTAMPTZ NOT NULL,
+    timestamp_local TIMESTAMP NOT NULL,
+    payload JSONB NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS idx_custom_time ON tbl_telemetry_custom (timestamp_utc DESC);
+CREATE INDEX IF NOT EXISTS idx_custom_asset ON tbl_telemetry_custom (asset_id);
+CREATE INDEX IF NOT EXISTS idx_custom_payload ON tbl_telemetry_custom USING GIN (payload);
+
 -- 8. Tabel Target AIS (Real-time AIS Vessels)
 CREATE TABLE IF NOT EXISTS tbl_ais_targets (
     mmsi BIGINT PRIMARY KEY,

@@ -8,8 +8,19 @@ async function saveTelemetrySnapshot(snap, assetId = 'vessel_primary', assetStat
   const nav = snap.navigation;
   const mot = snap.motion;
   const env = snap.environment;
+  const eng = snap.engine || {};
+  const custom = snap.custom || {};
 
-  if (nav.latitude === null && mot.heading_deg === null && env.wind_speed_kn === null) {
+  const customPayload = {};
+  for (const [k, v] of Object.entries(eng)) {
+    if (v !== null && v !== undefined) customPayload[k] = v;
+  }
+  for (const [k, v] of Object.entries(custom)) {
+    if (v !== null && v !== undefined) customPayload[k] = v;
+  }
+  const hasCustomData = Object.keys(customPayload).length > 0;
+
+  if (nav.latitude === null && mot.heading_deg === null && env.wind_speed_kn === null && !hasCustomData) {
     return;
   }
 
@@ -97,6 +108,24 @@ async function saveTelemetrySnapshot(snap, assetId = 'vessel_primary', assetStat
           env.water_temp_c,
           env.air_temp_c,
           env.baro_pressure_hpa,
+        ]
+      );
+    }
+
+    // 4. Simpan Machinery & Atribut Kustom Dinamis (SmartBox, Coriolis, GPIO, Sensor Baru) ke JSONB
+    const customUpdated = assetState ? (assetState.lastMachineryUpdateAt && assetState.lastMachineryUpdateAt !== assetState._lastSavedMachineryAt) : hasCustomData;
+    if (customUpdated && hasCustomData) {
+      if (assetState) assetState._lastSavedMachineryAt = assetState.lastMachineryUpdateAt;
+      const customTime = (assetState?.lastMachineryUpdateAt) ? new Date(assetState.lastMachineryUpdateAt).toISOString() : snap.timestamp_utc;
+      await client.query(
+        `INSERT INTO tbl_telemetry_custom (
+          asset_id, timestamp_utc, timestamp_local, payload
+        ) VALUES ($1, $2, $3, $4::jsonb)`,
+        [
+          assetId,
+          customTime,
+          snap.timestamp_local,
+          JSON.stringify(customPayload),
         ]
       );
     }

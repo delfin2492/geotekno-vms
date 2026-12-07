@@ -79,6 +79,7 @@ class VesselState {
     this._lastSavedGpsAt = null;
     this._lastSavedMotionAt = null;
     this._lastSavedEnvAt = null;
+    this._lastSavedMachineryAt = null;
 
     // Statistik Bus
     this.totalFrames = 0;
@@ -142,7 +143,7 @@ class VesselState {
       if (ns === 'navigation') this.lastGpsUpdateAt = now;
       else if (ns === 'motion') this.lastMotionUpdateAt = now;
       else if (ns === 'environment') this.lastEnvUpdateAt = now;
-      else if (ns === 'machinery' || ns === 'engine') this.lastMachineryUpdateAt = now;
+      else if (ns === 'machinery' || ns === 'engine' || ns === 'custom' || ns === 'electrical') this.lastMachineryUpdateAt = now;
     }
   }
 
