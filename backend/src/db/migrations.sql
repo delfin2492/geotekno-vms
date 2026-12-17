@@ -341,14 +341,13 @@ CREATE TABLE IF NOT EXISTS core_monitoring_sections (
 );
 
 INSERT INTO core_monitoring_sections (id, name, description, order_index)
-VALUES 
+SELECT v.id, v.name, v.description, v.order_index
+FROM (VALUES
     ('section-nav', 'Navigation & Maneuvering', 'Speed, heading, depth & navigation instruments', 1),
     ('section-engine', 'Engine & Machinery', 'Machinery status, propulsion RPM & fuel diagnostics', 2),
     ('section-bridge', 'Bridge Command Center', 'Consolidated command center navigation & radar console', 3)
-ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
-    description = EXCLUDED.description,
-    order_index = EXCLUDED.order_index;
+) AS v(id, name, description, order_index)
+WHERE NOT EXISTS (SELECT 1 FROM core_monitoring_sections);
 
 -- 16. Tabel Organisasi / Perusahaan Armada (Multi-Company Tenancy)
 CREATE TABLE IF NOT EXISTS core_companies (
